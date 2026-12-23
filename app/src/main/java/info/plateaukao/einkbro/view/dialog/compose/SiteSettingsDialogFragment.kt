@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.DropdownMenu
@@ -66,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import info.plateaukao.einkbro.R
+import info.plateaukao.einkbro.view.compose.PagedColumn
 import info.plateaukao.einkbro.view.compose.ebItemFrame
 import info.plateaukao.einkbro.view.compose.themedButtonBorder
 import info.plateaukao.einkbro.view.compose.themedItemShape
@@ -296,10 +295,8 @@ fun SiteSettingsContent(
         Spacer(Modifier.height(8.dp))
         HorizontalSeparator()
 
-        Column(
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState()),
+        PagedColumn(
+            modifier = Modifier.weight(1f, fill = false),
         ) {
             SectionHeader(stringResource(R.string.setting_section_typography))
 

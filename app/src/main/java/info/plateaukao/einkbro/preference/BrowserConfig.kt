@@ -55,7 +55,7 @@ class BrowserConfig(private val sp: SharedPreferences) {
     var searchEngine by StringPreference(
         sp,
         K_SEARCH_ENGINE,
-        if (Locale.getDefault().country == "CN") SearchEngine.BAIDU.ordinal.toString() else SearchEngine.GOOGLE.ordinal.toString()
+        if (Locale.getDefault().country == "CN") SearchEngine.BAIDU.ordinal.toString() else SearchEngine.DUCKDUCKGO.ordinal.toString()
     )
     var searchEngineUrl by StringPreference(
         sp,

@@ -80,6 +80,7 @@ import info.plateaukao.einkbro.view.dialog.compose.HorizontalSeparator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import info.plateaukao.einkbro.view.compose.PagedColumn
 import info.plateaukao.einkbro.view.compose.ThemedDialogWindowFrame
 import info.plateaukao.einkbro.view.compose.ebItemFrame
 
@@ -848,19 +849,15 @@ fun SettingScreen(
 ) {
     val context = LocalContext.current
     val columnCount = if (ViewUnit.isWideLayout(context) || defaultGridSize == 2) 2 else 1
-    LazyVerticalGrid(
-        modifier = Modifier
-            .wrapContentHeight()
-            .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-        columns = GridCells.Fixed(columnCount),
+    val showBorder = columnCount == 2
+    val supportTwoSpan = columnCount == 2
+    PagedColumn(
+        modifier = Modifier.padding(10.dp),
+        spacing = 7.dp,
     ) {
-        val showBorder = columnCount == 2
-        val supportTwoSpan = columnCount == 2
         if (columnCount == 1) {
             settings.forEach { setting ->
-                item {
+                Box {
                     if (setting is DividerSettingItem) {
                         DividerSettingItemUi(setting.titleResId, supportTwoSpan)
                     } else {
@@ -870,7 +867,7 @@ fun SettingScreen(
             }
         } else {
             pairSettingLines(settings).forEach { line ->
-                item(span = { GridItemSpan(2) }) {
+                Box {
                     val single = line.singleOrNull()
                     if (single is DividerSettingItem) {
                         DividerSettingItemUi(single.titleResId, supportTwoSpan)
