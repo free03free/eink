@@ -9,13 +9,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Check my changes are present
+      - name: Unzip project
         run: |
-          if ! grep -q KEYCODE_PAGE_DOWN app/src/main/java/info/plateaukao/einkbro/activity/KeyHandler.kt; then
-            echo "::error::The repository has the original files without the changes."
-            exit 1
-          fi
+          zip=$(ls einkbro-full*.zip | sort -V | tail -n 1)
+          echo "Building from $zip"
+          unzip -q "$zip" -d project
       - name: Build signed APK
+        working-directory: project
         env:
           KEY_B64: ${{ secrets.SIGNINGKEY || secrets.SIGNING_KEY }}
           ALIAS: ${{ secrets.ALIAS }}
@@ -32,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: einkbro-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: project/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
