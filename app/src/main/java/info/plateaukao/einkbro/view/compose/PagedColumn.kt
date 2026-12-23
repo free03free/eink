@@ -47,6 +47,15 @@ fun PagedColumn(
         page = (page.coerceAtMost(lastPage[0]) + delta).coerceIn(0, lastPage[0])
     }
 
+    PageKeyEffect { delta ->
+        if (lastPage[0] == 0) {
+            false
+        } else {
+            if (delta != 0) go(delta)
+            true
+        }
+    }
+
     SubcomposeLayout(
         modifier = modifier.pointerInput(isRtl) {
             var dragged = 0f

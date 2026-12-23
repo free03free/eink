@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.os.Bundle
 import android.webkit.URLUtil
 import android.widget.EditText
@@ -121,7 +122,7 @@ fun SettingsScreen(
         },
     ) { paddingValues ->
         Column(modifier = Modifier.padding(paddingValues)) {
-            LazyColumn {
+            PagedLazyColumn {
                 val filterList = filters.value.values.toList()
                 items(filterList.size, key = { filterList[it].id }) { index ->
                     val filter = filterList[index]

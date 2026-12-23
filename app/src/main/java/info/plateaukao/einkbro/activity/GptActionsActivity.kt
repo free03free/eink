@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -190,7 +191,8 @@ fun GptActionListContent(
             reorderAction(from.index, to.index)
         }
 
-        LazyColumn(
+        PagedLazyColumn(
+            swipe = false,
             modifier = modifier.padding(10.dp),
             state = lazyListState,
         ) {

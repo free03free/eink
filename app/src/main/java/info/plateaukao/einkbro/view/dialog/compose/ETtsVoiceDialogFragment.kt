@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.view.ViewGroup
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,7 +68,7 @@ fun LanguageListScreen(
             add(0, "en")
         }
 
-    LazyColumn(
+    PagedLazyColumn(
         modifier = Modifier.width(400.dp)
     ) {
         languageList.forEach { language ->

@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.graphics.Bitmap
 import android.graphics.Point
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -75,7 +76,7 @@ fun BrowseHistoryList(
         return
     }
 
-    LazyVerticalGrid(
+    PagedLazyVerticalGrid(
         modifier = modifier,
         columns = GridCells.Fixed(if (shouldShowTwoColumns) 2 else 1),
         reverseLayout = shouldReverse
@@ -124,7 +125,7 @@ private fun ThumbnailHistoryGrid(
     onClick: (Record) -> Unit,
     onLongClick: (Record, Point) -> Unit,
 ) {
-    LazyVerticalGrid(
+    PagedLazyVerticalGrid(
         modifier = modifier,
         columns = GridCells.Adaptive(minSize = 56.dp),
         reverseLayout = shouldReverse,

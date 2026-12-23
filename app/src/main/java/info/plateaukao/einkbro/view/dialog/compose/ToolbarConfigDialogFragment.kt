@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -117,7 +118,8 @@ private fun ToolbarList(
         onItemMoved(from.index, to.index)
     }
 
-    LazyColumn(
+    PagedLazyColumn(
+        swipe = false,
         modifier = modifier,
         state = lazyListState
     ) {

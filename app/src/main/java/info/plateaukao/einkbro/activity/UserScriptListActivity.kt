@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -170,7 +171,7 @@ class UserScriptListActivity : LocaleAwareComponentActivity() {
                                 color = MaterialTheme.colors.onSurface,
                             )
                         }
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        PagedLazyColumn(modifier = Modifier.fillMaxSize()) {
                             items(scripts, key = { it.id }) { script ->
                                 ScriptRow(
                                     script = script,

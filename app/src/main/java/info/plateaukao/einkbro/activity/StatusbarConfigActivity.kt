@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -112,7 +113,7 @@ private fun StatusbarConfigPanel(list: MutableState<List<StatusbarItem>>) {
                 color = MaterialTheme.colors.onBackground,
                 style = MaterialTheme.typography.caption,
             )
-            LazyVerticalGrid(
+            PagedLazyVerticalGrid(
                 modifier = Modifier.fillMaxWidth(),
                 columns = GridCells.Adaptive(84.dp),
             ) {

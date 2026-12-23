@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.app.Activity
 import android.content.Intent
 import android.graphics.drawable.Drawable
@@ -95,7 +96,7 @@ class OpenWithDialog(
                         style = MaterialTheme.typography.h6,
                         color = MaterialTheme.colors.onBackground,
                     )
-                    LazyColumn {
+                    PagedLazyColumn {
                         items(targets, key = { it.intent.component?.flattenToShortString() ?: it.label }) { target ->
                             TargetRow(
                                 label = target.label,

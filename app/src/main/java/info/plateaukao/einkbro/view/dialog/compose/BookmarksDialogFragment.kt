@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.graphics.Bitmap
 import android.graphics.Point
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -342,7 +343,8 @@ fun BookmarkList(
         CompositionLocalProvider(
             LocalLayoutDirection provides if (isGridView) LayoutDirection.Rtl else LayoutDirection.Ltr
     ) {
-        LazyVerticalGrid(
+        PagedLazyVerticalGrid(
+            swipe = !shouldShowDragHandle,
             modifier = Modifier.wrapContentHeight(),
             state = lazyGridState,
             columns = if (isGridView) GridCells.Adaptive(73.dp) else GridCells.Fixed(if (showTwoColumn) 2 else 1),

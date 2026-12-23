@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog
 
+import info.plateaukao.einkbro.view.compose.pagedScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -104,7 +105,7 @@ fun BookmarkEditContent(
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
+                .pagedScroll()
                 .padding(top = 8.dp),
         ) {
                 OutlinedTextField(

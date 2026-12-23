@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.pagedScroll
 import android.content.DialogInterface
 import android.graphics.Point
 import android.os.Bundle
@@ -250,7 +251,7 @@ private fun TranslateResponse(
                 .onGloballyPositioned { coordinates ->
                     viewportHeight = coordinates.size.height
                 }
-                .verticalScroll(scrollState),
+                .pagedScroll(scrollState),
             horizontalAlignment = Alignment.End
         ) {
             if (showRequest.value) {

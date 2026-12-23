@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -148,7 +149,7 @@ fun WhiteListContent(
             stringResource(R.string.list_empty) + "\n" + stringResource(R.string.empty_whitelist_hint)
         )
     } else {
-        LazyColumn(
+        PagedLazyColumn(
             modifier = modifier,
             content = {
                 items(list.value.size, key = { list.value[it] }) { index ->

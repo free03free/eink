@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PageKeys
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.DownloadManager.ACTION_DOWNLOAD_COMPLETE
@@ -1075,6 +1076,9 @@ open class BrowserActivity : FragmentActivity(), BrowserController {
         super.onUserLeaveHint()
         if (isMeetPipCriteria()) enterPipMode()
     }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        PageKeys.dispatch(window.decorView, event) || super.dispatchKeyEvent(event)
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean = keyHandler.onKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
     override fun onKeyLongPress(keyCode: Int, event: KeyEvent): Boolean = keyHandler.onKeyLongPress(keyCode, event) || super.onKeyLongPress(keyCode, event)

@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
@@ -222,7 +223,7 @@ fun ToolbarConfigPanel(
                     color = MaterialTheme.colors.onBackground,
                     style = MaterialTheme.typography.caption
                 )
-                LazyVerticalGrid(
+                PagedLazyVerticalGrid(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
@@ -298,7 +299,7 @@ private fun HorizontalConfigContent(
                         style = MaterialTheme.typography.caption
                     )
                 }
-                LazyVerticalGrid(
+                PagedLazyVerticalGrid(
                     modifier = Modifier.fillMaxWidth(),
                     columns = GridCells.Adaptive(84.dp),
                 ) {

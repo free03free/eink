@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -132,7 +133,7 @@ private fun SiteRuleList(
     // Keep host order, host rule first, then its path rules (allRules() is
     // already sorted that way); a divider separates hosts.
     val hosts = rules.map { it.host }.distinct()
-    LazyColumn(modifier = modifier) {
+    PagedLazyColumn(modifier = modifier) {
         hosts.forEachIndexed { hostIndex, host ->
             val hostRules = rules.filter { it.host == host }
             if (hostIndex > 0) item(key = "sep-$host") { HorizontalSeparator() }

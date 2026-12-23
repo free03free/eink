@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -46,7 +47,7 @@ fun ActionModeMenu(
     showIcons: Boolean = true,
     onClicked: (Intent?) -> Unit,
 ) {
-    LazyVerticalGrid(
+    PagedLazyVerticalGrid(
         columns = GridCells.Fixed(4),
         modifier = Modifier
             .wrapContentHeight()

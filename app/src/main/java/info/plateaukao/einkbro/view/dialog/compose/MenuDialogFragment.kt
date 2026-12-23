@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.pagedScroll
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -540,7 +541,7 @@ fun MenuItems(
         Column(
             modifier = Modifier
                 .wrapContentHeight()
-                .verticalScroll(rememberScrollState())
+                .pagedScroll()
                 .width(IntrinsicSize.Max),
             horizontalAlignment = Alignment.End,
         ) {

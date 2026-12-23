@@ -2,6 +2,7 @@
 
 package info.plateaukao.einkbro.view.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.graphics.Point
@@ -245,7 +246,7 @@ fun PreviewTabs(
             }
         }
     } else {
-        LazyVerticalGrid(
+        PagedLazyVerticalGrid(
             modifier = modifier,
             columns = GridCells.Fixed(if (shouldShowTwoColumns) 2 else 1),
         ) {

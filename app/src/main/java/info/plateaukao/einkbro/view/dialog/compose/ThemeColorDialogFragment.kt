@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.pagedScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -147,7 +148,7 @@ private fun ThemeColorContent(
         modifier = Modifier
             .widthIn(max = 360.dp)
             .heightIn(max = maxDialogHeight)
-            .verticalScroll(rememberScrollState())
+            .pagedScroll()
             .padding(horizontal = 8.dp, vertical = 10.dp),
     ) {
         Text(

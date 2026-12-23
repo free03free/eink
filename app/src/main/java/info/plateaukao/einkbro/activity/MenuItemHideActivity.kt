@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -147,7 +148,8 @@ private fun ReorderableMenuGrid(
         val newList = display.toMutableList().apply { add(to.index, removeAt(from.index)) }
         onReorder(newList)
     }
-    LazyVerticalGrid(
+    PagedLazyVerticalGrid(
+        swipe = false,
         state = lazyGridState,
         columns = GridCells.Fixed(MENU_GRID_COLUMNS),
         modifier = Modifier.fillMaxSize(),

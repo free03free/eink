@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.graphics.Typeface
@@ -219,7 +220,7 @@ fun FontBrowserScreen(
                     modifier = Modifier.padding(16.dp),
                 )
             } else {
-                LazyColumn(
+                PagedLazyColumn(
                     modifier = Modifier.heightIn(max = 400.dp),
                 ) {
                     items(filteredFonts, key = { it.uri.toString() }) { fontItem ->

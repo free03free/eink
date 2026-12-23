@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -87,7 +88,7 @@ fun SavedPagesList(
     if (savedPages.isEmpty()) {
         EmptyListPlaceholder(stringResource(R.string.no_saved_pages))
     } else {
-        LazyColumn(
+        PagedLazyColumn(
             modifier = modifier.padding(10.dp),
         ) {
             items(savedPages.size, key = { savedPages[it].id }) { index ->

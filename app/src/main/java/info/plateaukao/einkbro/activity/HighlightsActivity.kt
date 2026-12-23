@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.activity
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -176,7 +177,7 @@ fun ArticlesScreen(
     onLinkClick: (Article) -> Unit,
 ) {
     val articles by highlightViewModel.getAllArticles().collectAsState(emptyList())
-    LazyColumn(
+    PagedLazyColumn(
         modifier = modifier.padding(10.dp),
         reverseLayout = true
     ) {
@@ -269,7 +270,7 @@ fun HighlightsScreen(
         articleName = article?.title.orEmpty()
     }
 
-    LazyColumn(
+    PagedLazyColumn(
         modifier = modifier.padding(10.dp),
     ) {
         item {

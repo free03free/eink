@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.pagedScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -34,7 +35,7 @@ class TaskMenuDialogFragment(
         Column(
             modifier = Modifier
                 .width(IntrinsicSize.Max)
-                .verticalScroll(rememberScrollState())
+                .pagedScroll()
                 .padding(12.dp)
         ) {
             Text(

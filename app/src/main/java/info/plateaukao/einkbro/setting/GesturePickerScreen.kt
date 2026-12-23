@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.setting
 
+import info.plateaukao.einkbro.view.compose.PagedLazyColumn
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -61,7 +62,7 @@ fun GesturePickerScreen(navController: NavHostController) {
 
     val expanded: SnapshotStateMap<Int, Boolean> = remember { mutableStateMapOf() }
 
-    LazyColumn(
+    PagedLazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 12.dp),

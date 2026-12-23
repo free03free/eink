@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.setting
 
+import info.plateaukao.einkbro.view.compose.PagedLazyVerticalGrid
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -800,7 +801,7 @@ fun SearchSettingScreen(
         }
     }
 
-    LazyVerticalGrid(
+    PagedLazyVerticalGrid(
         modifier = modifier
             .wrapContentHeight()
             .padding(10.dp),

@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.pagedScroll
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
@@ -51,7 +52,7 @@ class PageAiActionDialogFragment(
         Column(
             modifier = Modifier
                 .width(IntrinsicSize.Max)
-                .verticalScroll(rememberScrollState())
+                .pagedScroll()
                 .padding(12.dp)
         ) {
             Row(
