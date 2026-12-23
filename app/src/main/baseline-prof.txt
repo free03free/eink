@@ -1,0 +1,16 @@
+HSPLinfo/plateaukao/einkbro/**;->**(**)**
+Linfo/plateaukao/einkbro/**;
+HSPLandroidx/compose/**;->**(**)**
+Landroidx/compose/**;
+HSPLandroidx/activity/**;->**(**)**
+Landroidx/activity/**;
+HSPLandroidx/fragment/**;->**(**)**
+Landroidx/fragment/**;
+HSPLandroidx/navigation/**;->**(**)**
+Landroidx/navigation/**;
+HSPLandroidx/lifecycle/**;->**(**)**
+Landroidx/lifecycle/**;
+HSPLandroidx/savedstate/**;->**(**)**
+Landroidx/savedstate/**;
+HSPLsh/calvin/reorderable/**;->**(**)**
+Lsh/calvin/reorderable/**;

@@ -223,11 +223,13 @@ class TouchAreaViewController(
 
     private fun showTouchAreaHint() {
         binding.root.removeCallbacks(hideHintRunnable)
+        // E-ink keeps a briefly drawn mark on screen, so with the hint off draw nothing.
+        if (!config.touch.touchAreaHint) {
+            hideTouchAreaHint()
+            return
+        }
         setHintVisible(touchAreaPageUp, true)
         setHintVisible(touchAreaPageDown, true)
-        if (!config.touch.touchAreaHint) {
-            binding.root.postDelayed(hideHintRunnable, 1000)
-        }
     }
 
     fun toggleTouchPageTurn(enabled: Boolean) {
