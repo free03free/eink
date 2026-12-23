@@ -1,0 +1,33 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Unzip project
+        run: unzip -q einkbro-complete.zip -d project
+      - name: Build signed APK
+        working-directory: project
+        env:
+          KEY_B64: ${{ secrets.SIGNINGKEY || secrets.SIGNING_KEY }}
+          ALIAS: ${{ secrets.ALIAS }}
+          STOREPW: ${{ secrets.KEYSTOREPASSWORD }}
+          KEYPW: ${{ secrets.KEYPASSWORD || secrets.KEYSTOREPASSWORD }}
+        run: |
+          if [ -z "$KEY_B64" ]; then echo "::error::Signing key secret is missing"; exit 1; fi
+          echo "$KEY_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/key.jks"
+          bash gradlew assembleRelease -PuniversalApk \
+            "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/key.jks" \
+            "-Pandroid.injected.signing.store.password=$STOREPW" \
+            "-Pandroid.injected.signing.key.alias=$ALIAS" \
+            "-Pandroid.injected.signing.key.password=$KEYPW"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: einkbro-apk
+          path: project/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
