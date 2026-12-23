@@ -9,17 +9,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Unzip project
+      - name: Check my changes are present
         run: |
-          f=$(find . -iname 'einkbro-complete*.zip' | head -n 1)
-          if [ -z "$f" ]; then
-            echo "::error::einkbro-complete.zip is not in the repository. Upload it, then run again."
-            ls -la
+          if ! grep -q KEYCODE_PAGE_DOWN app/src/main/java/info/plateaukao/einkbro/activity/KeyHandler.kt; then
+            echo "::error::The repository has the original files without the changes."
             exit 1
           fi
-          unzip -q "$f" -d project
       - name: Build signed APK
-        working-directory: project
         env:
           KEY_B64: ${{ secrets.SIGNINGKEY || secrets.SIGNING_KEY }}
           ALIAS: ${{ secrets.ALIAS }}
@@ -36,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: einkbro-apk
-          path: project/app/build/outputs/apk/release/*.apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
