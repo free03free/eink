@@ -1,5 +1,8 @@
 package info.plateaukao.einkbro.view.compose
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -58,7 +61,19 @@ fun Modifier.eInkPaging(
     val sized = this.onSizeChanged { height[0] = it.height }
     if (!swipe) return sized
 
-    return sized.pointerInput(state, reverse) {
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // Main pass: sliders and other sideways controls inside the list keep their drags.
+    val sideways = sized.pointerInput(state, reverse, isRtl) {
+        var total = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { total = 0f },
+            onDragEnd = {
+                if (abs(total) > 40.dp.toPx()) turn(if ((total > 0) == isRtl) 1 else -1)
+            },
+        ) { _, amount -> total += amount }
+    }
+
+    return sideways.pointerInput(state, reverse) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             var dragging = false

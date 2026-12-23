@@ -24,8 +24,8 @@ object PageKeys {
     }
 
     fun deltaOf(event: KeyEvent): Int = when (event.keyCode) {
-        KeyEvent.KEYCODE_PAGE_DOWN -> 1
-        KeyEvent.KEYCODE_PAGE_UP -> -1
+        KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_VOLUME_DOWN -> 1
+        KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_VOLUME_UP -> -1
         else -> 0
     }
 

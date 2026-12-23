@@ -1,5 +1,6 @@
 package info.plateaukao.einkbro.view.dialog.compose
 
+import info.plateaukao.einkbro.view.compose.PageKeys
 import android.app.Dialog
 import android.graphics.Point
 import android.os.Bundle
@@ -130,6 +131,12 @@ abstract class ComposeDialogFragment : DialogFragment(), KoinComponent {
 
     override fun onStart() {
         super.onStart()
+        dialog?.let { shown ->
+            shown.setOnKeyListener { _, _, event ->
+                val root = shown.window?.decorView
+                root != null && PageKeys.dispatch(root, event)
+            }
+        }
         if (config.ui.isVerticalToolbar) {
             adjustVerticalPosition()
         } else {

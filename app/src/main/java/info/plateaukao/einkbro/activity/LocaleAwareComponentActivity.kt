@@ -1,5 +1,7 @@
 package info.plateaukao.einkbro.activity
 
+import android.view.KeyEvent
+import info.plateaukao.einkbro.view.compose.PageKeys
 import android.content.Context
 import androidx.activity.ComponentActivity
 import info.plateaukao.einkbro.preference.ConfigManager
@@ -13,6 +15,9 @@ import org.koin.core.component.inject
  * with a non-system app language got mixed-language screens.
  */
 abstract class LocaleAwareComponentActivity : ComponentActivity(), KoinComponent {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        PageKeys.dispatch(window.decorView, event) || super.dispatchKeyEvent(event)
+
     protected val localeAwareConfig: ConfigManager by inject()
 
     override fun attachBaseContext(newBase: Context) {

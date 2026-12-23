@@ -1,5 +1,7 @@
 package info.plateaukao.einkbro.activity
 
+import android.view.KeyEvent
+import info.plateaukao.einkbro.view.compose.PageKeys
 import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION
@@ -113,6 +115,9 @@ import java.util.TimeZone
 import info.plateaukao.einkbro.view.compose.onTopBar
 
 class SettingActivity : FragmentActivity(), BackupOps {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        PageKeys.dispatch(window.decorView, event) || super.dispatchKeyEvent(event)
+
     private val config: ConfigManager by inject()
     private val driveRepository: GoogleDriveRepository by inject()
     private val dialogManager: DialogManager by lazy { DialogManager(this) }

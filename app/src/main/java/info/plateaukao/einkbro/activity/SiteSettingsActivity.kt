@@ -1,5 +1,7 @@
 package info.plateaukao.einkbro.activity
 
+import android.view.KeyEvent
+import info.plateaukao.einkbro.view.compose.PageKeys
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -33,6 +35,9 @@ import org.koin.core.component.inject
  * CSS/JS editors are DialogFragments.
  */
 class SiteSettingsActivity : FragmentActivity(), KoinComponent {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        PageKeys.dispatch(window.decorView, event) || super.dispatchKeyEvent(event)
+
     private val config: ConfigManager by inject()
     private val adBlock: AdBlock by inject()
     private val javascript: Javascript by inject()
