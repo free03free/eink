@@ -10,7 +10,14 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Unzip project
-        run: unzip -q einkbro-complete.zip -d project
+        run: |
+          f=$(find . -iname 'einkbro-complete*.zip' | head -n 1)
+          if [ -z "$f" ]; then
+            echo "::error::einkbro-complete.zip is not in the repository. Upload it, then run again."
+            ls -la
+            exit 1
+          fi
+          unzip -q "$f" -d project
       - name: Build signed APK
         working-directory: project
         env:
