@@ -25,7 +25,7 @@ class DisplayConfig(private val sp: SharedPreferences) {
     var fontBoldness by IntPreference(sp, K_FONT_BOLDNESS, 600)
 
     var boldFontStyle by BooleanPreference(sp, K_BOLD_FONT, true)
-    var blackFontStyle by BooleanPreference(sp, K_BLACK_FONT, false)
+    var blackFontStyle by BooleanPreference(sp, K_BLACK_FONT, true)
 
     var fontType: FontType
         get() = FontType.entries[sp.getInt(K_FONT_TYPE, 0)]

@@ -256,6 +256,8 @@ class WebViewReaderHelper(
         // is how reverting to system default font (or turning styles off)
         // takes effect without reloading the page.
         webView.jsBridge.updateCssSlot(WebViewJsBridge.CSS_SLOT_MAIN, cssStyle)
+        // Right-to-left layout for Arabic text on pages that lay it out left-to-right.
+        webView.evaluateJavascript(loadAssetFile("arabic_rtl.js"), null)
     }
 
     /**
