@@ -115,6 +115,18 @@ class WebViewConfigApplier(
         applyAutoplayBlocker()
         applyWebSpeechPolyfill()
         applyDragStartBlocker()
+        applyArabicRtl()
+    }
+
+    // Set the direction while the page loads; older WebViews only get the
+    // injection from updateCssStyle.
+    private fun applyArabicRtl() {
+        if (!supportsDocumentStartScript()) return
+        WebViewCompat.addDocumentStartJavaScript(
+            webView,
+            HelperUnit.loadAssetFile("arabic_rtl.js"),
+            setOf("*"),
+        )
     }
 
     // WebView 131+ turns a long-press on an image into a system drag, and on
